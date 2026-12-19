@@ -17,6 +17,7 @@ import {
   TREATMENTS,
 } from '../data/clinicData';
 import { EDITORIAL_EASE, MOBILE_SPRING } from './SectionReveal';
+import BrandWordmark from './BrandWordmark';
 
 interface QuickBookingModalProps {
   isOpen: boolean;
@@ -210,8 +211,12 @@ export default function QuickBookingModal({
             {/* Header */}
             <div className="px-5 py-4 sm:px-6 sm:py-5 bg-[#F5F5F7]/85 border-b border-black/[0.07] flex items-center justify-between gap-4 shrink-0">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8A682A]">
-                  SK Sage · Where Expertise Meets Elegance.
+                <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7A4F60]">
+                  <BrandWordmark size="xs" tone="dark" />
+                  <span aria-hidden="true" className="text-[#D4C4CC]">
+                    ·
+                  </span>
+                  <span>Where Expertise Meets Elegance.</span>
                 </p>
                 <h2
                   id="quick-booking-title"

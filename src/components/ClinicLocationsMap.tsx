@@ -23,6 +23,36 @@ function getFallbackMapsUrl(query: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
+const BRANCH_EMBED_QUERIES: Record<string, { query: string; zoom: number }> = {
+  'Anna Nagar': {
+    query: 'SK Sage Hair Studio, 3rd Avenue, Anna Nagar, Chennai, Tamil Nadu 600040',
+    zoom: 15,
+  },
+  Kotturpuram: {
+    query: 'Kotturpuram, Chennai, Tamil Nadu 600085',
+    zoom: 15,
+  },
+  OMR: {
+    query: 'Thoraipakkam, Old Mahabalipuram Road, Chennai, Tamil Nadu 600097',
+    zoom: 14,
+  },
+  Coimbatore: {
+    query: 'RS Puram, Coimbatore, Tamil Nadu 641002',
+    zoom: 15,
+  },
+  ALL: {
+    query: 'Chennai, Tamil Nadu',
+    zoom: 11,
+  },
+};
+
+function getGoogleMapsEmbedUrl(selection: string, fallbackQuery: string): string {
+  const preset = BRANCH_EMBED_QUERIES[selection];
+  const q = preset?.query ?? fallbackQuery;
+  const z = preset?.zoom ?? 15;
+  return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&hl=en&z=${z}&ie=UTF8&iwloc=B&output=embed`;
+}
+
 function MapCameraSync({
   activeSelection,
   resolvedByName,
@@ -119,6 +149,9 @@ export default function ClinicLocationsMap({
       ? getFallbackMapsUrl('SAGE Hair Studio Anna Nagar Chennai')
       : activeResolved?.googleMapsURI || getFallbackMapsUrl(activeBranchInfo.searchQuery);
 
+  const useSdkMap = Boolean(hasApiKey && !hasMapError && initialCenter);
+  const embedSrc = getGoogleMapsEmbedUrl(activeSelection, activeBranchInfo.searchQuery);
+
   return (
     <div className={className}>
       {showBranchBar && (
@@ -138,8 +171,8 @@ export default function ClinicLocationsMap({
                 onClick={() => handleSelect(branch.name)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-[#1F2937] text-white shadow-xs'
-                    : 'bg-white/85 text-[#4B5563] border border-black/[0.08] hover:border-[#4B5563]/45 hover:text-[#1F2937]'
+                    ? 'bg-[#26282E] text-white shadow-xs'
+                    : 'bg-white/90 text-[#4B5563] border border-black/[0.08] hover:border-[#F1D4DF] hover:text-[#23252A]'
                 }`}
               >
                 {branch.name}
@@ -153,8 +186,8 @@ export default function ClinicLocationsMap({
             onClick={() => handleSelect('ALL')}
             className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
               activeSelection === 'ALL'
-                ? 'bg-[#1F2937] text-white shadow-xs'
-                : 'bg-white/85 text-[#4B5563] border border-black/[0.08] hover:border-[#4B5563]/45 hover:text-[#1F2937]'
+                ? 'bg-[#26282E] text-white shadow-xs'
+                : 'bg-white/90 text-[#4B5563] border border-black/[0.08] hover:border-[#F1D4DF] hover:text-[#23252A]'
             }`}
           >
             All 4 Locations
@@ -163,12 +196,17 @@ export default function ClinicLocationsMap({
       )}
 
       <div
-        className={`relative w-full ${heightClassName} rounded-2xl overflow-hidden border border-black/[0.08] bg-[#E5E7EB] shadow-[0_4px_20px_rgba(0,0,0,0.05)]`}
+        className={`relative w-full ${heightClassName} rounded-2xl overflow-hidden border border-black/[0.08] bg-[#ECECEF] shadow-[0_4px_20px_rgba(0,0,0,0.05)]`}
       >
-        {/* Top-left crisp white overlay card matching Google Maps widget design */}
-        <div className="absolute top-3 left-3 z-10 w-[230px] sm:w-[255px] max-w-[calc(100%-24px)] bg-white rounded-xl shadow-[0_6px_22px_rgba(0,0,0,0.14)] border border-black/[0.06] p-3.5">
-          <p className="text-[13px] font-semibold text-[#1F2937] leading-snug truncate">
-            {cardTitle}
+        {/* Crisp Floating Location Overlay Card */}
+        <div
+          className={`absolute left-3 z-10 w-[224px] sm:w-[248px] max-w-[calc(100%-24px)] bg-white/96 backdrop-blur-md rounded-xl shadow-[0_6px_22px_rgba(0,0,0,0.14)] border border-black/[0.06] p-3 ${
+            useSdkMap ? 'top-3' : 'bottom-3'
+          }`}
+        >
+          <p className="text-[12.5px] font-semibold text-[#1F2937] leading-snug truncate flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 text-[#7A4F60] shrink-0" aria-hidden="true" />
+            <span className="truncate">{cardTitle}</span>
           </p>
           <p className="mt-0.5 text-[11px] text-[#6B7280] leading-snug line-clamp-2">
             {cardAddress}
@@ -177,14 +215,14 @@ export default function ClinicLocationsMap({
             href={openMapsHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-medium transition-colors shadow-xs"
+            className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#26282E] hover:bg-[#7A4F60] text-white text-[11px] font-medium transition-colors shadow-xs"
           >
-            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Open in Maps</span>
+            <ExternalLink className="w-3 h-3 text-[#F1D4DF]" aria-hidden="true" />
+            <span>Open in Google Maps</span>
           </a>
         </div>
 
-        {hasApiKey && !hasMapError && initialCenter ? (
+        {useSdkMap && initialCenter ? (
           <GoogleMap
             defaultCenter={initialCenter}
             defaultZoom={activeSelection === 'ALL' ? 7 : 15}
@@ -212,8 +250,8 @@ export default function ClinicLocationsMap({
                   onClick={() => handleSelect(branch.name)}
                 >
                   <Pin
-                    background={isSelected ? '#EA4335' : '#374151'}
-                    borderColor={isSelected ? '#B31412' : '#1F2937'}
+                    background={isSelected ? '#7A4F60' : '#2F3136'}
+                    borderColor={isSelected ? '#5A3644' : '#1F2937'}
                     glyphColor="#FFFFFF"
                     scale={isSelected ? 1.15 : 0.95}
                   />
@@ -222,15 +260,20 @@ export default function ClinicLocationsMap({
             })}
           </GoogleMap>
         ) : (
-          <div className="w-full h-full flex flex-col items-end justify-end p-4 bg-gradient-to-br from-[#F3F4F6] via-[#EAECEF] to-[#DFE3E8]">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border border-black/[0.08] text-xs font-medium text-[#4B5563] shadow-xs">
-              <MapPin className="w-3.5 h-3.5 text-[#EA4335]" aria-hidden="true" />
-              <span>
-                {isLoading
-                  ? 'Locating SAGE studio pins...'
-                  : `${activeBranchInfo.name} · ${activeBranchInfo.city}`}
-              </span>
-            </div>
+          <iframe
+            key={embedSrc}
+            title={`Google Map — ${cardTitle}`}
+            src={embedSrc}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="w-full h-full border-0"
+          />
+        )}
+
+        {isLoading && hasApiKey && !useSdkMap && (
+          <div className="pointer-events-none absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 border border-black/[0.08] text-[11px] font-medium text-[#4B5563] shadow-xs">
+            <span>Locating pin…</span>
           </div>
         )}
       </div>

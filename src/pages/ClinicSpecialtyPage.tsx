@@ -1,6 +1,6 @@
-import { ArrowLeft, ArrowRight, Phone } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import { CLINIC_INFO } from '../data/clinicData';
+import { ASSET_SERVICE_IMAGES, ASSET_SERVICE_POSITIONS } from '../data/servicesCatalog';
 import {
   BRAND_IDENTITY,
   CLINIC_COLLECTIONS,
@@ -16,6 +16,37 @@ import SectionReveal, {
   STAGGER_ITEM_VARIANTS,
 } from '../components/SectionReveal';
 import SEOHead from '../components/SEOHead';
+import ServiceHeroTemplate from '../components/ServiceHeroTemplate';
+
+const COLLECTION_ASSET_IMAGES: Record<
+  ClinicCollectionId,
+  { image: string; position: string }
+> = {
+  'clinical-hair-restoration': {
+    image: ASSET_SERVICE_IMAGES.scalpPrpGoldPen,
+    position: ASSET_SERVICE_POSITIONS.scalpPrpGoldPen,
+  },
+  'hair-transplantation': {
+    image: ASSET_SERVICE_IMAGES.surgicalSuiteB,
+    position: ASSET_SERVICE_POSITIONS.surgicalSuiteB,
+  },
+  'skin-rejuvenation': {
+    image: ASSET_SERVICE_IMAGES.hydrafacialSession,
+    position: ASSET_SERVICE_POSITIONS.hydrafacialSession,
+  },
+  'peels-pigmentation': {
+    image: ASSET_SERVICE_IMAGES.couturePeelMask,
+    position: ASSET_SERVICE_POSITIONS.couturePeelMask,
+  },
+  'advanced-aesthetics': {
+    image: ASSET_SERVICE_IMAGES.mnrfLaserPrecision,
+    position: ASSET_SERVICE_POSITIONS.mnrfLaserPrecision,
+  },
+  'laser-dermatology': {
+    image: ASSET_SERVICE_IMAGES.laserToningSuite,
+    position: ASSET_SERVICE_POSITIONS.laserToningSuite,
+  },
+};
 
 interface ClinicSpecialtyPageProps {
   collectionId: ClinicCollectionId;
@@ -38,24 +69,24 @@ export default function ClinicSpecialtyPage({
         canonicalPath={page.path}
       />
 
-      {/* Blush & Gold Top Clinical Collection Sub-Navigation Strip */}
+      {/* Light Sub-Navigation Strip */}
       <nav
         aria-label="SK Sage Skin & Hair Clinic collections"
-        className="bg-[#FAF4F1] border-b border-[#C5A059]/25 overflow-x-auto"
+        className="bg-white border-b border-[#E8E7EB] overflow-x-auto"
       >
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-4 min-w-max">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10 py-3 flex items-center gap-4 min-w-max">
           <a
             href="/skin-clinic"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/skin-clinic');
             }}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5E504B] hover:text-[#261E1C] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5D6068] hover:text-[#2F3136] transition-colors whitespace-nowrap"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#8A682A]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#7A4F60]" />
             <span>Skin &amp; Hair Clinic</span>
           </a>
-          <span aria-hidden="true" className="text-[#C5A059]/50">
+          <span aria-hidden="true" className="text-[#D4CFD6]">
             ·
           </span>
           <div className="flex items-center gap-1.5">
@@ -70,10 +101,10 @@ export default function ClinicSpecialtyPage({
                     onNavigate(item.path);
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-[#261E1C] text-[#FAF4F1]'
-                      : 'text-[#5E504B] hover:text-[#261E1C] hover:bg-[#F3E5DE]/80'
+                      ? 'bg-[#36383E] text-white'
+                      : 'text-[#5D6068] hover:text-[#2F3136] hover:bg-[#FCF6F8]'
                   }`}
                 >
                   {item.shortTitle}
@@ -84,100 +115,40 @@ export default function ClinicSpecialtyPage({
         </div>
       </nav>
 
-      {/* 1. Blush & Gold Editorial Hero */}
-      <section className="relative overflow-hidden bg-[#211715] border-b border-[#C5A059]/25">
-        <div
-          aria-hidden="true"
-          className="relative z-20 h-[3px] w-full bg-gradient-to-r from-[#C5A059] via-[#E8CFA0] to-[#C5A059]/30"
-        />
-
-        <div className="absolute inset-0">
-          <ResilientImage
-            src={page.heroImage}
-            alt={page.heroAlt}
-            fallbackLabel={page.title}
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#211715]/95 via-[#2C1E1B]/66 to-[#211715]/48"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#211715]/84 via-[#2C1E1B]/44 to-transparent"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-          <motion.div
-            variants={STAGGER_CONTAINER_VARIANTS}
-            initial="hidden"
-            animate="visible"
-            className="max-w-3xl text-white"
-          >
-            <motion.p
-              variants={STAGGER_ITEM_VARIANTS}
-              className="text-xs font-semibold uppercase tracking-[0.15em] text-[#E8CFA0]"
-            >
-              {page.eyebrow}
-            </motion.p>
-
-            <motion.h1
-              variants={STAGGER_ITEM_VARIANTS}
-              className="mt-3 font-display text-[clamp(2.4rem,4.8vw,4.35rem)] font-semibold leading-[1.04] tracking-tight text-white text-balance"
-            >
-              {page.title}
-            </motion.h1>
-
-            <motion.p
-              variants={STAGGER_ITEM_VARIANTS}
-              className="mt-4 text-[15px] sm:text-lg leading-relaxed text-white/88 max-w-2xl"
-            >
-              {page.lead}
-            </motion.p>
-
-            <motion.div
-              variants={STAGGER_ITEM_VARIANTS}
-              className="mt-8 flex flex-wrap items-center gap-4"
-            >
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenQuickBooking
-                    ? onOpenQuickBooking(`service:${page.shortTitle} Consultation`)
-                    : onNavigate('/contact')
-                }
-                className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#C5A059] hover:bg-[#D4B26E] text-[#1D1513] text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <span>{BRAND_IDENTITY.ctaPrimary}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <a
-                href={CLINIC_INFO.phoneHref}
-                className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-[#E8CFA0] transition-colors tabular-nums whitespace-nowrap"
-              >
-                <Phone className="w-4 h-4" />
-                <span>{CLINIC_INFO.phoneDisplay}</span>
-              </a>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
+      {/* 1. Client-Template Split-Fade Editorial Hero */}
+      <ServiceHeroTemplate
+        title={`${page.title} in Chennai`}
+        bullets={page.highlights.slice(0, 3).map((h) => `${h.value} — ${h.label}`)}
+        ctaLabel="Book Your Appointment"
+        image={COLLECTION_ASSET_IMAGES[collectionId].image}
+        imageAlt={page.heroAlt}
+        imagePosition={COLLECTION_ASSET_IMAGES[collectionId].position}
+        breadcrumbs={[
+          { label: 'Home', path: '/' },
+          { label: 'Skin & Hair Clinic', path: '/skin-clinic' },
+          { label: page.shortTitle },
+        ]}
+        onNavigate={onNavigate}
+        onBookClick={() =>
+          onOpenQuickBooking
+            ? onOpenQuickBooking(`service:${page.shortTitle} Consultation`)
+            : onNavigate('/contact')
+        }
+      />
 
       {/* 2. Clinical Authority Highlights Strip */}
-      <section className="bg-[#FAF4F1] border-b border-[#C5A059]/25">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x lg:divide-[#C5A059]/25">
+      <section className="bg-[#FCF7F9] border-b border-[#F1D4DF]/55">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10 py-7 sm:py-8 grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x lg:divide-[#ECE8EB]">
           {page.highlights.map((h, idx) => (
             <div key={h.value} className={idx === 0 ? 'lg:pr-6' : 'lg:px-6'}>
               <p
-                className={`font-display text-xl sm:text-2xl font-semibold text-[#261E1C] leading-tight ${
+                className={`font-display text-xl sm:text-2xl font-semibold text-[#2F3136] leading-tight ${
                   h.tabular ? 'tabular-nums' : ''
                 }`}
               >
                 {h.value}
               </p>
-              <p className="mt-0.5 text-xs text-[#6A574E]">{h.label}</p>
+              <p className="mt-1 text-xs text-[#6B6E77]">{h.label}</p>
             </div>
           ))}
         </div>
@@ -205,11 +176,15 @@ export default function ClinicSpecialtyPage({
             </SectionReveal>
 
             <SectionReveal delay={0.08} className="lg:col-span-6">
-              <div className="aspect-[4/3] rounded-[24px] overflow-hidden bg-[#F4E8E3] border border-[#C5A059]/25">
+              <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden bg-[#F7F2F5] border border-[#C5A059]/25">
                 <ResilientImage
                   src={page.secondaryImage}
                   alt={page.secondaryAlt}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center service-card-image-tone"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2F3136]/14 via-transparent to-[#FBF5F8]/14"
                 />
               </div>
             </SectionReveal>

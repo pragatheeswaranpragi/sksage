@@ -19,6 +19,7 @@ import {
   CLINIC_COLLECTION_LIST,
   FOUR_STEP_STUDIO_EXPERIENCE,
 } from '../data/skSageCollections';
+import CinematicBannerVideo from '../components/CinematicBannerVideo';
 import FAQAccordion from '../components/FAQAccordion';
 import ResilientImage from '../components/ResilientImage';
 import SectionReveal, {
@@ -72,7 +73,7 @@ export default function DivisionFullViewPage({
     : {
         title: `SK Sage Hair Studio — Non-Surgical Hair Replacement & Systems | ${CLINIC_INFO.city}`,
         description:
-          'SK Sage Hair Studio (Est. 2009): bespoke non-surgical hair replacement, hair patches, Virgin Remy hair systems, extensions, and our 4-step fitting experience across Chennai and Coimbatore.',
+          'SK Sage Hair Studio (Est. 2011): bespoke non-surgical hair replacement, hair patches, Virgin Remy hair systems, extensions, and our 4-step fitting experience across Chennai and Coimbatore.',
         canonical: '/hair-studio',
       };
 
@@ -84,187 +85,153 @@ export default function DivisionFullViewPage({
         canonicalPath={seo.canonical}
       />
 
-      {/* 1. Full-View Architectural Division Hero (Blush & Gold for Clinic | Red & Black for Hair Studio) */}
-      <section
-        className={`relative overflow-hidden border-b border-black/[0.08] ${
-          isClinic ? 'bg-[#211715]' : 'bg-[#0D0C0E]'
-        }`}
-      >
+      {/* 1. Full-View Architectural Division Hero — Light Framed Cinema Video */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#FCF7F9] to-[#F6F6F8] border-b border-[#E8E7EB]">
         <div
           aria-hidden="true"
-          className={`relative z-20 h-[3px] w-full ${
-            isClinic
-              ? 'bg-gradient-to-r from-[#C5A059] via-[#E8CFA0] to-[#C5A059]/30'
-              : 'bg-gradient-to-r from-[#B91C24] via-[#DC2626] to-[#B91C24]/30'
-          }`}
+          className="relative z-20 h-[3px] w-full bg-gradient-to-r from-[#F1D4DF] via-white to-[#F1D4DF]/45"
         />
 
-        <div className="absolute inset-0">
-          <ResilientImage
-            src={division.image}
-            alt={division.imageAlt}
-            fallbackLabel={division.title}
-            className={`w-full h-full object-cover ${division.objectPosition}`}
-          />
-          {isClinic ? (
-            <>
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#211715]/95 via-[#2C1E1B]/60 to-[#211715]/44"
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
+          <div className="relative overflow-hidden rounded-[28px] lg:rounded-[32px] border border-[#E6E4E9] shadow-[0_14px_42px_rgba(47,49,54,0.08)] bg-[#ECEAEF]">
+            <div className="absolute inset-0">
+              <CinematicBannerVideo
+                clips={division.bannerVideos}
+                fallbackImage={division.image}
+                fallbackAlt={division.imageAlt}
+                fallbackLabel={division.title}
+                fallbackObjectPosition={division.objectPosition}
+                variant={isClinic ? 'clinic' : 'studio'}
+                filterPreset="house-signature"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-[#211715]/78 via-[#2C1E1B]/42 to-transparent"
-              />
-            </>
-          ) : (
-            <>
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0A090B]/96 via-[#141114]/64 to-[#0A090B]/46"
+                className="absolute inset-0 bg-gradient-to-t from-[#2F3136]/86 via-[#393B42]/38 to-[#F1D4DF]/16"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-[#0A090B]/82 via-[#141114]/42 to-[#2E070A]/24"
+                className="absolute inset-0 bg-gradient-to-r from-[#2F3136]/64 via-[#373941]/28 to-transparent"
               />
-            </>
-          )}
-        </div>
+            </div>
 
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[64svh] lg:min-h-[74vh] flex flex-col justify-between py-6 sm:py-10 lg:py-12">
-          {/* Top Full-View Navigation Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
-            <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/');
-              }}
-              className="inline-flex items-center gap-2 min-h-[40px] text-xs sm:text-sm font-medium text-white/85 hover:text-white transition-colors whitespace-nowrap"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>All Divisions (Split View)</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => onSelectDivision(division.switchTargetId, 'switch')}
-              className="inline-flex items-center gap-2 min-h-[40px] px-4 py-1.5 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-white transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <span>Switch to {division.switchLabel}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* Main Full-View Editorial Content */}
-          <motion.div
-            variants={STAGGER_CONTAINER_VARIANTS}
-            initial="hidden"
-            animate="visible"
-            className="py-10 sm:py-14 max-w-3xl text-white"
-          >
-            <motion.p
-              variants={STAGGER_ITEM_VARIANTS}
-              className={`text-xs font-semibold uppercase tracking-[0.15em] tabular-nums ${
-                isClinic ? 'text-[#E8CFA0]' : 'text-[#F3B6B9]'
-              }`}
-            >
-              {division.number} · {division.eyebrow} · {division.paletteLabel}
-            </motion.p>
-
-            <motion.h1
-              variants={STAGGER_ITEM_VARIANTS}
-              className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[1.03] tracking-tight text-white text-balance"
-            >
-              {division.title}
-            </motion.h1>
-
-            <motion.p
-              variants={STAGGER_ITEM_VARIANTS}
-              className="mt-4 text-[15px] sm:text-lg leading-relaxed text-white/88 max-w-2xl"
-            >
-              {division.fullHeroSubtitle}
-            </motion.p>
-
-            <motion.ul
-              variants={FAST_STAGGER_CONTAINER_VARIANTS}
-              className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs sm:text-sm text-white/90"
-            >
-              {division.keyPillars.map((point) => (
-                <motion.li
-                  key={point}
-                  variants={STAGGER_ITEM_VARIANTS}
-                  className="flex items-start gap-2"
+            <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-12 min-h-[60svh] lg:min-h-[70vh] flex flex-col justify-between py-7 sm:py-10 lg:py-12">
+              {/* Top Full-View Navigation Switcher */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/20 pb-5">
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/');
+                  }}
+                  className="inline-flex items-center gap-2 min-h-[40px] text-xs sm:text-sm font-medium text-white/90 hover:text-white transition-colors whitespace-nowrap"
                 >
-                  <Check
-                    className={`w-4 h-4 shrink-0 mt-0.5 ${
-                      isClinic ? 'text-[#E8CFA0]' : 'text-[#EF4444]'
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Back to Home</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectDivision(division.switchTargetId, 'switch')}
+                  className="inline-flex items-center gap-2 min-h-[40px] px-4 py-1.5 rounded-full bg-white/16 hover:bg-white/24 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-medium text-white transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <span>Switch to {division.switchLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              {/* Main Full-View Editorial Content */}
+              <motion.div
+                variants={STAGGER_CONTAINER_VARIANTS}
+                initial="hidden"
+                animate="visible"
+                className="py-12 sm:py-16 max-w-3xl text-white"
+              >
+                <motion.p
+                  variants={STAGGER_ITEM_VARIANTS}
+                  className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/16 backdrop-blur-md border border-white/25 text-[11px] font-semibold uppercase tracking-[0.14em] tabular-nums text-[#FFF8FA]"
+                >
+                  {division.number} · {division.eyebrow}
+                </motion.p>
+
+                <motion.h1
+                  variants={STAGGER_ITEM_VARIANTS}
+                  className="mt-4 font-display text-[clamp(2.4rem,4.8vw,4.3rem)] font-semibold leading-[1.04] tracking-tight text-white text-balance"
+                >
+                  {division.title}
+                </motion.h1>
+
+                <motion.p
+                  variants={STAGGER_ITEM_VARIANTS}
+                  className="mt-4 text-[15px] sm:text-lg leading-relaxed text-white/92 max-w-2xl"
+                >
+                  {division.fullHeroSubtitle}
+                </motion.p>
+
+                <motion.ul
+                  variants={FAST_STAGGER_CONTAINER_VARIANTS}
+                  className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-xs sm:text-sm text-white/92"
+                >
+                  {division.keyPillars.map((point) => (
+                    <motion.li
+                      key={point}
+                      variants={STAGGER_ITEM_VARIANTS}
+                      className="flex items-start gap-2.5"
+                    >
+                      <Check className="w-4 h-4 shrink-0 mt-0.5 text-[#F1D4DF]" />
+                      <span>{point}</span>
+                    </motion.li>
+                  ))}
+                </motion.ul>
+
+                <motion.div
+                  variants={STAGGER_ITEM_VARIANTS}
+                  className="mt-9 flex flex-wrap items-center gap-5"
+                >
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() =>
+                      onOpenQuickBooking
+                        ? onOpenQuickBooking(`service:${division.title} Consultation`)
+                        : onNavigate('/contact')
+                    }
+                    className={`min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer shadow-[0_6px_20px_rgba(47,49,54,0.16)] ${
+                      isClinic
+                        ? 'bg-white text-[#2F3136] hover:bg-[#FCF6F8]'
+                        : 'bg-[#F1D4DF] text-[#2F3136] hover:bg-white'
                     }`}
-                  />
-                  <span>{point}</span>
-                </motion.li>
-              ))}
-            </motion.ul>
+                  >
+                    <span>{BRAND_IDENTITY.ctaPrimary}</span>
+                    <ArrowRight className="w-4 h-4 text-[#7A4F60]" />
+                  </motion.button>
 
-            <motion.div
-              variants={STAGGER_ITEM_VARIANTS}
-              className="mt-8 flex flex-wrap items-center gap-4"
-            >
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.97 }}
-                onClick={() =>
-                  onOpenQuickBooking
-                    ? onOpenQuickBooking(`service:${division.title} Consultation`)
-                    : onNavigate('/contact')
-                }
-                className={`min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                  isClinic
-                    ? 'bg-[#C5A059] text-[#1D1513] hover:bg-[#D4B26E]'
-                    : 'bg-[#B91C24] text-white hover:bg-[#9E161D]'
-                }`}
-              >
-                <span>{BRAND_IDENTITY.ctaPrimary}</span>
-                <ArrowRight className="w-4 h-4" />
-              </motion.button>
-
-              <a
-                href={CLINIC_INFO.phoneHref}
-                className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white transition-colors tabular-nums whitespace-nowrap"
-              >
-                <Phone className="w-4 h-4" />
-                <span>{CLINIC_INFO.phoneDisplay}</span>
-              </a>
-            </motion.div>
-          </motion.div>
+                  <a
+                    href={CLINIC_INFO.phoneHref}
+                    className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-white/92 hover:text-white transition-colors tabular-nums whitespace-nowrap"
+                  >
+                    <Phone className="w-4 h-4 text-[#F1D4DF]" />
+                    <span>{CLINIC_INFO.phoneDisplay}</span>
+                  </a>
+                </motion.div>
+              </motion.div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* 2. Division Authority Credentials Strip */}
-      <section
-        className={
-          isClinic
-            ? 'bg-[#FAF4F1] border-b border-[#C5A059]/25'
-            : 'bg-[#121113] text-white border-b border-white/10'
-        }
-      >
-        <div
-          className={`max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x ${
-            isClinic ? 'lg:divide-[#C5A059]/25' : 'lg:divide-white/12'
-          }`}
-        >
+      <section className="bg-white border-b border-[#E8E7EB]">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10 py-8 sm:py-10 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-[#ECECEF]">
           {division.credentials.map((cred, idx) => (
-            <div key={cred.value} className={idx === 0 ? 'lg:pr-6' : 'lg:px-6'}>
+            <div key={cred.value} className={idx === 0 ? 'lg:pr-8' : 'lg:px-8'}>
               <p
-                className={`font-display text-xl sm:text-2xl font-semibold leading-tight ${
+                className={`font-display text-2xl sm:text-[1.75rem] font-semibold leading-tight text-[#2F3136] ${
                   cred.tabular ? 'tabular-nums' : ''
-                } ${isClinic ? 'text-[#261E1C]' : 'text-white'}`}
+                }`}
               >
                 {cred.value}
               </p>
-              <p className={`mt-0.5 text-xs ${isClinic ? 'text-[#6A574E]' : 'text-white/70'}`}>
-                {cred.label}
-              </p>
+              <p className="mt-1.5 text-xs sm:text-sm text-[#757882]">{cred.label}</p>
             </div>
           ))}
         </div>
@@ -502,14 +469,14 @@ export default function DivisionFullViewPage({
                           {prpCase.clientName} · {prpCase.clientContext}
                         </p>
                         <a
-                          href="/results"
+                          href="/offers"
                           onClick={(e) => {
                             e.preventDefault();
-                            onNavigate('/results');
+                            onNavigate('/offers');
                           }}
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#261E1C] hover:text-[#8A682A] transition-colors"
                         >
-                          <span>View Real Transformations</span>
+                          <span>Explore More Details</span>
                           <ArrowRight className="w-3.5 h-3.5 text-[#8A682A]" />
                         </a>
                       </div>
@@ -679,16 +646,16 @@ export default function DivisionFullViewPage({
             </div>
           </section>
 
-          {/* RED & BLACK — Obsidian Noir 4-Step Fitting Experience (Discover · Design · Fit · Maintain) */}
-          <section className="py-14 sm:py-18 bg-[#111012] text-white border-b border-white/10">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* 4-Step Fitting Experience — Light Slight Blush & Crisp White Cards */}
+          <section className="py-16 sm:py-22 bg-[#FCF7F9] border-b border-[#F1D4DF]/55">
+            <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
               <SectionReveal>
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 sm:mb-12">
                   <div>
-                    <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#F3B6B9] mb-1.5">
+                    <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#7A4F60] mb-2">
                       The 4-Step Fitting Experience
                     </p>
-                    <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight text-balance">
+                    <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#2F3136] tracking-tight text-balance">
                       Discover, Design, Fit &amp; Maintain
                     </h2>
                   </div>
@@ -699,32 +666,32 @@ export default function DivisionFullViewPage({
                         ? onOpenQuickBooking('service:SK Sage Hair Studio Private Fitting')
                         : onNavigate('/contact')
                     }
-                    className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B91C24] hover:bg-[#9E161D] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#36383E] hover:bg-[#494C54] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer shadow-[0_4px_14px_rgba(47,49,54,0.12)]"
                   >
                     <span>{BRAND_IDENTITY.ctaPrimary}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 text-[#F1D4DF]" />
                   </button>
                 </div>
               </SectionReveal>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
                 {FOUR_STEP_STUDIO_EXPERIENCE.map((step, idx) => (
                   <SectionReveal key={step.step} delay={idx * 0.05}>
-                    <div className="h-full p-6 rounded-[20px] bg-[#1A181B] border border-white/10 flex flex-col justify-between">
+                    <div className="h-full p-7 rounded-[22px] bg-white border border-[#ECE8EB] shadow-[0_4px_18px_rgba(47,49,54,0.04)] flex flex-col justify-between">
                       <div>
-                        <span className="font-display text-3xl font-semibold text-[#E2555C] tabular-nums">
+                        <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-[#F1D4DF]/55 font-display text-xl font-semibold text-[#2F3136] tabular-nums">
                           {step.step}
                         </span>
-                        <h3 className="mt-3 font-display text-2xl font-semibold text-white">
+                        <h3 className="mt-4 font-display text-2xl font-semibold text-[#2F3136]">
                           {step.title}
                         </h3>
-                        <p className="mt-2.5 text-xs sm:text-sm text-white/78 leading-relaxed">
+                        <p className="mt-2.5 text-xs sm:text-sm text-[#5D6068] leading-relaxed">
                           {step.description}
                         </p>
                       </div>
                       <div
                         aria-hidden="true"
-                        className="mt-6 h-[2px] w-10 bg-[#B91C24]/75"
+                        className="mt-6 h-[2px] w-10 bg-[#F1D4DF]"
                       />
                     </div>
                   </SectionReveal>
@@ -733,29 +700,29 @@ export default function DivisionFullViewPage({
             </div>
           </section>
 
-          {/* RED & BLACK — Interactive Daylight Before & After */}
-          <section className="py-12 sm:py-16 bg-white border-b border-black/[0.07]">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Interactive Daylight Before & After */}
+          <section className="py-16 sm:py-22 bg-white border-b border-[#E8E7EB]">
+            <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
               <SectionReveal>
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9 sm:mb-11">
                   <div>
-                    <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#A61C24] mb-1">
+                    <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.15em] text-[#7A4F60] mb-2">
                       Real Client Transformations
                     </p>
-                    <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141214] tracking-tight text-balance">
+                    <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#2F3136] tracking-tight text-balance">
                       Undetectable Daylight Hairlines &amp; Silk Partings
                     </h2>
                   </div>
                   <a
-                    href="/results"
+                    href="/offers"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('/results');
+                      onNavigate('/offers');
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#141214] hover:text-[#A61C24] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#2F3136] hover:text-[#7A4F60] transition-colors whitespace-nowrap"
                   >
-                    <span>All Studio Results</span>
-                    <ArrowRight className="w-4 h-4 text-[#A61C24]" />
+                    <span>Explore More Details</span>
+                    <ArrowRight className="w-4 h-4 text-[#7A4F60]" />
                   </a>
                 </div>
               </SectionReveal>
@@ -770,35 +737,35 @@ export default function DivisionFullViewPage({
             </div>
           </section>
 
-          {/* RED & BLACK — Inside Our Private Fitting Suites */}
-          <section className="py-12 sm:py-16 bg-[#F8F6F4] border-b border-black/[0.07]">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Inside Our Private Fitting Suites */}
+          <section className="py-16 sm:py-22 bg-[#F7F7F9] border-b border-[#E8E7EB]">
+            <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
               <SectionReveal>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A61C24] mb-1">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#7A4F60] mb-2">
                   Discreet Architectural Suites
                 </p>
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#141214] mb-7">
+                <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#2F3136] mb-9">
                   Inside Our Private Fitting Suites
                 </h2>
               </SectionReveal>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
                 {studioGallery.map((item) => (
                   <figure
                     key={item.id}
-                    className="rounded-[22px] overflow-hidden bg-white border border-black/[0.08]"
+                    className="rounded-[24px] overflow-hidden bg-white border border-[#E8E8EC] shadow-[0_4px_18px_rgba(47,49,54,0.04)]"
                   >
-                    <div className="aspect-[4/3] bg-[#181618] overflow-hidden">
+                    <div className="aspect-[4/3] bg-[#EFEFF2] overflow-hidden">
                       <ResilientImage
                         src={item.image}
                         alt={item.alt}
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <figcaption className="p-5">
-                      <h3 className="font-display text-xl font-semibold text-[#141214]">
+                    <figcaption className="p-6">
+                      <h3 className="font-display text-xl font-semibold text-[#2F3136]">
                         {item.title}
                       </h3>
-                      <p className="mt-1 text-xs text-[#575357]">{item.subtitle}</p>
+                      <p className="mt-1.5 text-xs sm:text-sm text-[#5D6068]">{item.subtitle}</p>
                     </figcaption>
                   </figure>
                 ))}
@@ -806,9 +773,9 @@ export default function DivisionFullViewPage({
             </div>
           </section>
 
-          {/* RED & BLACK — Client Stories & Master Hair System Specialists */}
-          <section className="py-12 sm:py-16 bg-white border-b border-black/[0.07]">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          {/* Client Stories & Master Hair System Specialists */}
+          <section className="py-16 sm:py-22 bg-white border-b border-[#E8E7EB]">
+            <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10 space-y-16">
               <SectionReveal>
                 <TestimonialCarousel
                   onNavigate={onNavigate}
@@ -816,48 +783,48 @@ export default function DivisionFullViewPage({
                 />
               </SectionReveal>
 
-              <div className="pt-8 border-t border-black/[0.08]">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div className="pt-12 border-t border-[#E8E7EB]">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A61C24] mb-1">
+                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#7A4F60] mb-2">
                       Studio Craftsmanship
                     </p>
-                    <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#141214]">
+                    <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#2F3136]">
                       Master Hair System Specialists
                     </h2>
                   </div>
                   <button
                     type="button"
                     onClick={() => onSelectDivision('hair-clinic', 'switch')}
-                    className="inline-flex items-center gap-1.5 min-h-[40px] text-sm font-semibold text-[#141214] hover:text-[#A61C24] transition-colors whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] text-sm font-semibold text-[#2F3136] hover:text-[#7A4F60] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <span>Explore SK Sage Skin &amp; Hair Clinic</span>
-                    <ArrowRight className="w-4 h-4 text-[#A61C24]" />
+                    <ArrowRight className="w-4 h-4 text-[#7A4F60]" />
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
                   {studioSpecialists.map((spec) => (
                     <article
                       key={spec.name}
-                      className="bg-[#F8F6F4] border border-black/[0.08] rounded-[22px] overflow-hidden grid grid-cols-1 sm:grid-cols-12"
+                      className="bg-[#FAFAFB] border border-[#E8E8EC] rounded-[24px] overflow-hidden grid grid-cols-1 sm:grid-cols-12"
                     >
-                      <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto bg-[#181618]">
+                      <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto bg-[#EFEFF2]">
                         <ResilientImage
                           src={spec.image}
                           alt={spec.imageAlt}
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      <div className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-center">
-                        <p className="text-xs text-[#A61C24] font-medium tabular-nums">
+                      <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-center">
+                        <p className="text-xs text-[#7A4F60] font-medium tabular-nums">
                           {spec.credentials} · {spec.experience}
                         </p>
-                        <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#141214]">
+                        <h3 className="mt-2 font-display text-2xl font-semibold text-[#2F3136]">
                           {spec.name}
                         </h3>
-                        <p className="text-xs font-medium text-[#575357] mt-0.5">{spec.role}</p>
-                        <p className="mt-3 text-xs sm:text-sm text-[#575357] leading-relaxed">
+                        <p className="text-xs font-medium text-[#757882] mt-0.5">{spec.role}</p>
+                        <p className="mt-3 text-xs sm:text-sm text-[#5D6068] leading-relaxed">
                           {spec.bio}
                         </p>
                       </div>
@@ -868,18 +835,18 @@ export default function DivisionFullViewPage({
             </div>
           </section>
 
-          {/* RED & BLACK — Common Questions */}
-          <section className="py-12 sm:py-16 bg-[#F8F6F4]">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10">
+          {/* Common Questions */}
+          <section className="py-16 sm:py-22 bg-[#FCF7F9]">
+            <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
                 <div className="lg:col-span-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A61C24] mb-1.5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#7A4F60] mb-2">
                     Studio Answers
                   </p>
-                  <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141214] tracking-tight text-balance">
+                  <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#2F3136] tracking-tight text-balance">
                     Non-Surgical Fitting FAQs
                   </h2>
-                  <div className="mt-5">
+                  <div className="mt-6">
                     <button
                       type="button"
                       onClick={() =>
@@ -887,10 +854,10 @@ export default function DivisionFullViewPage({
                           ? onOpenQuickBooking('service:SK Sage Hair Studio Private Fitting')
                           : onNavigate('/contact')
                       }
-                      className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141214] hover:bg-[#A61C24] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                      className="min-h-[46px] inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#36383E] hover:bg-[#494C54] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-[0_4px_14px_rgba(47,49,54,0.12)]"
                     >
                       <span>{BRAND_IDENTITY.ctaPrimary}</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 text-[#F1D4DF]" />
                     </button>
                   </div>
                 </div>

@@ -45,6 +45,7 @@ export interface TransformationCase {
   quote: string;
   image: string;
   imageAlt: string;
+  imagePosition?: string;
 }
 
 export interface BlogArticle {
@@ -80,6 +81,7 @@ export interface ClientTestimonial {
   quote: string;
   image: string;
   imageAlt: string;
+  imagePosition?: string;
 }
 
 export interface CoreHairService {
@@ -102,7 +104,7 @@ export const CLINIC_INFO = {
   brandStudio: 'SK Sage Hair Studio',
   brandFull: 'SK Sage — Hair Studio & Skin & Hair Clinic',
   tagline: 'Where Expertise Meets Elegance.',
-  established: '2009',
+  established: '2011',
   experience: '15+ Years',
   clientsCount: '10,000+',
   consultationType: 'Private Consultation',
@@ -160,19 +162,19 @@ export const CLINIC_INFO = {
 };
 
 export const IMAGES = {
-  hero: '/assets/images/sage_grey_hero_sanctuary_1796215813012.jpg',
-  loungeGallery: '/assets/images/sage_grey_lounge_gallery_1796215815573.jpg',
-  privateSuite: '/assets/images/sage_private_consultation_suite_1796212604842.jpg',
-  hairSystem: '/assets/images/sage_hair_system_portrait_1796212602528.jpg',
-  hairPatch: '/assets/images/sage_hair_patch_fitting_1796212601941.jpg',
-  hairExtensions: '/assets/images/sage_hair_extensions_luxury_1796212603113.jpg',
-  hairTexture: '/assets/images/sage_grey_hair_texture_1796215814777.jpg',
-  trichology: '/assets/images/sage_trichology_diagnostics_1796212604045.jpg',
-  laserSuite: '/assets/images/sage_laser_skin_suite_1796212604931.jpg',
-  hairStudio: '/assets/images/sage_grey_styling_suite_1796215814879.jpg',
-  skinClinic: '/assets/images/pillar_skin_clinic_rose_1795158914462.jpg',
-  scalpRitual: '/assets/images/sage_grey_scalp_spa_1796215813665.jpg',
-  clinicalFacial: '/assets/images/sage_grey_facial_suite_1796215814249.jpg',
+  hero: '/assets/services/C9132T01.JPG',
+  loungeGallery: '/assets/services/C9126T01.JPG',
+  privateSuite: '/assets/services/C9153T01.JPG',
+  hairSystem: '/assets/services/C9353T01.JPG',
+  hairPatch: '/assets/services/C9265T01.JPG',
+  hairExtensions: '/assets/services/C9311T01.JPG',
+  hairTexture: '/assets/services/C9344T01.JPG',
+  trichology: '/assets/services/C9237T01.JPG',
+  laserSuite: '/assets/services/C9359T01.JPG',
+  hairStudio: '/assets/services/C9153T01.JPG',
+  skinClinic: '/assets/services/C9455T01.JPG',
+  scalpRitual: '/assets/services/C9308T01.JPG',
+  clinicalFacial: '/assets/services/C9456T01.JPG',
   wigBefore: '/assets/images/wig_before_rose_1795158935573.jpg',
   wigAfter: '/assets/images/wig_after_rose_1795158914780.jpg',
   topperBefore: '/assets/images/topper_before_rose_1795158934991.jpg',
@@ -888,7 +890,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: 'Look for Privacy-First Consultations & Scalp Mapping',
         paragraphs: [
           'Reputable studios never pressure you in open salon chairs. Expect an enclosed private consultation room, thorough scalp evaluation, and honest discussion comparing non-surgical hair systems with progressive hair loss solutions.',
-          'At SAGE Hair Studio—established in 2009 with 15+ years of expertise and 10,000+ clients served—every fitting starts with exact template mapping so tension is zero and comfort lasts all day.',
+          'At SAGE Hair Studio—established in 2011 with 15+ years of expertise and 10,000+ clients served—every fitting starts with exact template mapping so tension is zero and comfort lasts all day.',
         ],
       },
       {
@@ -949,7 +951,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'Do you serve both men and women?',
     answer:
-      'Yes. Since 2009 we have tailored hair replacement, patches, extensions, wigs, and medical skin care for over 10,000 men and women.',
+      'Yes. Since 2011 we have tailored hair replacement, patches, extensions, wigs, and medical skin care for over 10,000 men and women.',
   },
   {
     question: 'Can I combine hair and skin visits together?',
@@ -976,8 +978,9 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
     beforeContext: 'Frontal thinning',
     rating: 5,
     quote: 'My hairline looks natural even in direct daylight. The consultation was detailed and effortless.',
-    image: IMAGES.hairSystem,
-    imageAlt: 'Natural hairline result with non-surgical hair system at SKSage',
+    image: '/assets/services/C9353T01.JPG',
+    imageAlt: 'Real SK Sage client with natural daylight non-surgical hair system result',
+    imagePosition: 'object-[50%_38%]',
   },
   {
     id: 'testimonial-sharmila',
@@ -985,14 +988,15 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
     clientContext: 'Entrepreneur · Coimbatore',
     verifiedBranch: 'Coimbatore Studio',
     pillar: 'Hair Studio',
-    treatmentName: 'Hair Extensions',
+    treatmentName: 'Hair Extensions & Density',
     treatmentSlug: 'precision-cut-dimensional-color',
     outcomeMetric: 'Seamless extension volume',
     beforeContext: 'Mid-length volume loss',
     rating: 5,
     quote: 'Their extension planning was deeply personalized—the result moves and feels just like my own hair.',
-    image: IMAGES.hairExtensions,
-    imageAlt: 'Natural voluminous hair extensions outcome at SKSage Coimbatore',
+    image: '/assets/services/C9214T01.JPG',
+    imageAlt: 'Real SK Sage client during personalized hair and skin suite consultation',
+    imagePosition: 'object-[50%_28%]',
   },
   {
     id: 'testimonial-vignesh',
@@ -1006,23 +1010,57 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
     beforeContext: 'Crown thinning',
     rating: 5,
     quote: 'I needed a discreet, premium non-surgical solution. Handled professionally from fitting to follow-up.',
-    image: IMAGES.wigAfter,
-    imageAlt: 'Full natural volume after non-surgical hair replacement at SKSage OMR',
+    image: '/assets/services/C9344T01.JPG',
+    imageAlt: 'Master specialist blending a real non-surgical hair system at SK Sage Hair Studio',
+    imagePosition: 'object-[50%_36%]',
   },
   {
     id: 'testimonial-nandita',
     clientName: 'Nandita P.',
     clientContext: 'Architect · Kotturpuram',
     verifiedBranch: 'Kotturpuram Studio',
-    pillar: 'Hair Studio',
-    treatmentName: 'Hair Patch & Scalp Care',
+    pillar: 'Skin Clinic',
+    treatmentName: '3D Diagnostics & Scalp Care',
     treatmentSlug: 'scalp-detox-microtherapy',
     outcomeMetric: 'Zero-pressure private guidance',
     beforeContext: 'Widening part & sensitivity',
     rating: 5,
-    quote: 'No pressure, just clear guidance in a private suite. The natural blending is exceptional.',
-    image: IMAGES.topperAfter,
-    imageAlt: 'Seamless hair patch and crown blending at SKSage Kotturpuram',
+    quote: 'No pressure, just clear guidance in a private suite. The diagnostic clarity and care are exceptional.',
+    image: '/assets/services/C9213T01.JPG',
+    imageAlt: 'Real SK Sage private diagnostic consultation suite in Chennai',
+    imagePosition: 'object-[50%_28%]',
+  },
+  {
+    id: 'testimonial-divya',
+    clientName: 'Divya M.',
+    clientContext: 'Creative Director · Anna Nagar',
+    verifiedBranch: 'Anna Nagar Flagship',
+    pillar: 'Skin Clinic',
+    treatmentName: 'HydraFacial MD',
+    treatmentSlug: 'hydrafacial-clinical-glow',
+    outcomeMetric: 'Instant glass-skin radiance',
+    beforeContext: 'Dehydration & dullness',
+    rating: 5,
+    quote: 'My skin looked luminous right after the session with zero redness. Truly calm, doctor-supervised care.',
+    image: '/assets/services/C9359T01.JPG',
+    imageAlt: 'Real HydraFacial MD session performed inside SK Sage Skin Clinic',
+    imagePosition: 'object-[50%_40%]',
+  },
+  {
+    id: 'testimonial-karthik',
+    clientName: 'Karthik V.',
+    clientContext: 'Product Lead · OMR',
+    verifiedBranch: 'OMR Clinic',
+    pillar: 'Hair Studio',
+    treatmentName: 'Seamless Hair Patch',
+    treatmentSlug: 'sage-human-hair-wigs',
+    outcomeMetric: 'Breathable coastal comfort',
+    beforeContext: 'Localized crown thinning',
+    rating: 5,
+    quote: 'Completely private room, exact wave matching, and comfortable even through Chennai summers.',
+    image: '/assets/services/C9265T01.JPG',
+    imageAlt: 'Real bespoke hair patch blending at SK Sage Hair Studio',
+    imagePosition: 'object-[50%_44%]',
   },
 ];
 

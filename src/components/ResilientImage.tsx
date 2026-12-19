@@ -1,3 +1,4 @@
+import type { ReactEventHandler } from 'react';
 import { useEffect, useState } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
 
@@ -7,6 +8,7 @@ interface ResilientImageProps {
   className?: string;
   fallbackLabel?: string;
   loading?: 'eager' | 'lazy';
+  onLoad?: ReactEventHandler<HTMLImageElement>;
 }
 
 export default function ResilientImage({
@@ -15,6 +17,7 @@ export default function ResilientImage({
   className = '',
   fallbackLabel,
   loading = 'eager',
+  onLoad,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -43,6 +46,7 @@ export default function ResilientImage({
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"
+      onLoad={onLoad}
       onError={() => setHasError(true)}
       className={className}
     />

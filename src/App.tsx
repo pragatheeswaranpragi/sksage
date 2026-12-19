@@ -18,11 +18,10 @@ import ClinicSpecialtyPage from './pages/ClinicSpecialtyPage';
 import ContactPage from './pages/ContactPage';
 import DivisionFullViewPage from './pages/DivisionFullViewPage';
 import HomePage from './pages/HomePage';
-import HomeV2Page from './pages/HomeV2Page';
-import ResultsPage from './pages/ResultsPage';
+import OffersPage from './pages/OffersPage';
+import ServicePillarPage from './pages/ServicePillarPage';
 import TreatmentDetailPage from './pages/TreatmentDetailPage';
 import TreatmentsCatalogPage from './pages/TreatmentsCatalogPage';
-import type { VoiceBookingPrefill } from './types/booking';
 
 const MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '';
 
@@ -49,7 +48,6 @@ export default function App() {
   );
   const [quickBookingOpen, setQuickBookingOpen] = useState(false);
   const [quickBookingService, setQuickBookingService] = useState<string | undefined>(undefined);
-  const [voiceBookingPrefill, setVoiceBookingPrefill] = useState<VoiceBookingPrefill | null>(null);
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const [divisionTransition, setDivisionTransition] = useState<DivisionTransitionState | null>(
     null
@@ -136,15 +134,6 @@ export default function App() {
         />
       );
     }
-    if (currentPath === '/home-v2' || currentPath === '/v2') {
-      return (
-        <HomeV2Page
-          onNavigate={navigate}
-          onSelectDivision={selectDivisionWithTransition}
-          onOpenQuickBooking={openQuickBooking}
-        />
-      );
-    }
     if (currentPath === '/skin-clinic' || currentPath === '/hair-clinic') {
       return (
         <DivisionFullViewPage
@@ -175,6 +164,19 @@ export default function App() {
         />
       );
     }
+    if (currentPath.startsWith('/services/')) {
+      const parts = currentPath.replace('/services/', '').split('/').filter(Boolean);
+      const pillarSlug = parts[0] || 'hair-system';
+      const serviceSlug = parts[1];
+      return (
+        <ServicePillarPage
+          pillarSlug={pillarSlug}
+          serviceSlug={serviceSlug}
+          onNavigate={navigate}
+          onOpenQuickBooking={openQuickBooking}
+        />
+      );
+    }
     if (currentPath === '/treatments') {
       return (
         <TreatmentsCatalogPage
@@ -196,8 +198,8 @@ export default function App() {
     if (currentPath === '/about') {
       return <AboutPage onOpenQuickBooking={openQuickBooking} onNavigate={navigate} />;
     }
-    if (currentPath === '/results') {
-      return <ResultsPage onNavigate={navigate} onOpenQuickBooking={openQuickBooking} />;
+    if (currentPath === '/offers' || currentPath === '/results') {
+      return <OffersPage onNavigate={navigate} onOpenQuickBooking={openQuickBooking} />;
     }
     if (currentPath === '/blog') {
       return <BlogPage onNavigate={navigate} onOpenQuickBooking={openQuickBooking} />;
@@ -207,12 +209,7 @@ export default function App() {
       return <BlogPage slug={slug} onNavigate={navigate} onOpenQuickBooking={openQuickBooking} />;
     }
     if (currentPath === '/contact') {
-      return (
-        <ContactPage
-          preselectedTreatmentSlug={preselectedTreatmentSlug}
-          voiceBookingPrefill={voiceBookingPrefill}
-        />
-      );
+      return <ContactPage preselectedTreatmentSlug={preselectedTreatmentSlug} />;
     }
 
     return (
@@ -226,7 +223,7 @@ export default function App() {
 
   const appContent = (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#F8F6F4] text-[#181618] overflow-x-clip">
+      <div className="min-h-screen flex flex-col bg-[#FAFAFB] text-[#2F3136] overflow-x-clip">
         {mapsQuotaExceeded && (
           <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
             <span>
@@ -266,10 +263,6 @@ export default function App() {
           currentPath={currentPath}
           onNavigate={navigate}
           onOpenQuickBooking={() => openQuickBooking()}
-          onVoiceBookingReady={(booking) => {
-            setVoiceBookingPrefill({ ...booking, receivedAt: Date.now() });
-            navigate('/contact');
-          }}
         />
         <MobileBottomBar
           currentPath={currentPath}

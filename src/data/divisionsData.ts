@@ -1,7 +1,15 @@
 import { IMAGES } from './clinicData';
-import { V2_MEDIA } from './homeV2Data';
+import { ASSET_SERVICE_IMAGES } from './servicesCatalog';
 
 export type DivisionId = 'hair-clinic' | 'non-surgical-hair-studio';
+
+export interface BannerVideoClip {
+  id: string;
+  src: string;
+  poster: string;
+  label: string;
+  objectPosition: string;
+}
 
 export interface DivisionConfig {
   id: DivisionId;
@@ -19,6 +27,7 @@ export interface DivisionConfig {
   image: string;
   imageAlt: string;
   objectPosition: string;
+  bannerVideos: BannerVideoClip[];
   credentials: { value: string; label: string; tabular?: boolean }[];
   keyPillars: string[];
   switchTargetId: DivisionId;
@@ -41,9 +50,32 @@ export const BANNER_DIVISIONS: Record<DivisionId, DivisionConfig> = {
       'Where medical rigour meets unhurried elegance—doctor-led hair restoration, hair transplantation planning, barrier-first skin clarity, and restrained facial aesthetics.',
     highlightsLine: 'Hair Restoration · Transplants · Skin & Aesthetics · Lasers',
     ctaLabel: 'Explore Skin & Hair Clinic',
-    image: V2_MEDIA.hydrafacialTreatment,
-    imageAlt: 'Doctor-led dermatology and clinical aesthetics suite at SK Sage Skin & Hair Clinic',
-    objectPosition: 'object-[50%_26%]',
+    image: ASSET_SERVICE_IMAGES.receptionLounge,
+    imageAlt: 'SK Sage Skin & Hair Clinic flagship reception sanctuary and dermatology lounge',
+    objectPosition: 'object-center',
+    bannerVideos: [
+      {
+        id: 'clinic-skin-scan',
+        src: '/assets/videos/clinic-skin-scan.mp4',
+        poster: '/assets/videos/clinic-skin-scan-poster.jpg',
+        label: '3D Skin Diagnostics',
+        objectPosition: 'object-[50%_42%]',
+      },
+      {
+        id: 'clinic-consultation',
+        src: '/assets/videos/clinic-consultation.mp4',
+        poster: '/assets/videos/clinic-consultation-poster.jpg',
+        label: 'Doctor-Led Consultation',
+        objectPosition: 'object-[50%_24%]',
+      },
+      {
+        id: 'clinic-light-probe',
+        src: '/assets/videos/clinic-light-probe.mp4',
+        poster: '/assets/videos/clinic-light-probe-poster.jpg',
+        label: 'Clinical Light Therapy',
+        objectPosition: 'object-[50%_48%]',
+      },
+    ],
     credentials: [
       { value: 'Doctor-Led', label: 'MD & DDVL clinical oversight', tabular: false },
       { value: '6 Collections', label: 'Hair, transplant, skin & lasers', tabular: true },
@@ -71,14 +103,37 @@ export const BANNER_DIVISIONS: Record<DivisionId, DivisionConfig> = {
     bannerSubtitle:
       'Undetectable non-surgical hair replacement, breathable hair patches, bespoke Virgin Remy hair systems & extensions fitted in enclosed private suites.',
     fullHeroSubtitle:
-      'Architectural non-surgical hair replacement, handcrafted Swiss-lace patches, bespoke hair systems, and Virgin Remy extensions—blended invisibly in private suites since 2009.',
+      'Architectural non-surgical hair replacement, handcrafted Swiss-lace patches, bespoke hair systems, and Virgin Remy extensions—blended invisibly in private suites since 2011.',
     highlightsLine: 'Hair Replacement · Hair Patches · Bespoke Systems · Extensions',
     ctaLabel: 'Explore Hair Studio',
-    image: V2_MEDIA.hairSystemBlending,
-    imageAlt: 'Bespoke non-surgical hair system fitting and daylight blending at SK Sage Hair Studio',
-    objectPosition: 'object-[50%_30%]',
+    image: ASSET_SERVICE_IMAGES.studioMirrorSuite,
+    imageAlt: 'SK Sage Hair Studio private consultation and bespoke hair system fitting suite',
+    objectPosition: 'object-center',
+    bannerVideos: [
+      {
+        id: 'studio-crimson-led',
+        src: '/assets/videos/studio-crimson-led.mp4',
+        poster: '/assets/videos/studio-crimson-led-poster.jpg',
+        label: 'Phototherapy Sanctuary',
+        objectPosition: 'object-[50%_56%]',
+      },
+      {
+        id: 'studio-scalp-precision',
+        src: '/assets/videos/studio-scalp-precision.mp4',
+        poster: '/assets/videos/studio-scalp-precision-poster.jpg',
+        label: 'Follicular Precision',
+        objectPosition: 'object-[50%_42%]',
+      },
+      {
+        id: 'studio-treatment-plan',
+        src: '/assets/videos/studio-treatment-plan.mp4',
+        poster: '/assets/videos/studio-treatment-plan-poster.jpg',
+        label: 'Bespoke Assessment',
+        objectPosition: 'object-[50%_26%]',
+      },
+    ],
     credentials: [
-      { value: 'Since 2009', label: 'Chennai & Coimbatore heritage', tabular: true },
+      { value: 'Since 2011', label: 'Chennai & Coimbatore heritage', tabular: true },
       { value: '10,000+ Fits', label: 'Private bespoke restorations', tabular: true },
       { value: '100% Remy', label: 'Hand-knotted silk & Swiss-lace', tabular: true },
       { value: '4-Step Ritual', label: 'Discover · Design · Fit · Maintain', tabular: false },
@@ -121,7 +176,7 @@ export const HAIR_CLINIC_PROTOCOLS: ClinicProtocolHighlight[] = [
       'Closed-system platelet growth factors, concentrated follicular peptides, and acellular Growth Factor Concentrate tailored after 200x trichoscopy.',
     duration: '60 min',
     sessions: '4–6 monthly sessions',
-    image: V2_MEDIA.trichoscopyScreen,
+    image: ASSET_SERVICE_IMAGES.scalpTrichoscopy,
     imageAlt: '200x digital trichoscopy and clinical hair restoration evaluation at SK Sage',
     treatmentSlug: 'prp-hair-restoration',
     bookingService: 'service:Revival Therapy (GFC)',
@@ -134,7 +189,7 @@ export const HAIR_CLINIC_PROTOCOLS: ClinicProtocolHighlight[] = [
       'Biomimetic QR 678 polypeptides and cell-signaling exosomes targeting stubborn crown miniaturisation and follicular inflammation.',
     duration: '60 min',
     sessions: '4–6 sessions',
-    image: V2_MEDIA.scalpMnrfTherapy,
+    image: ASSET_SERVICE_IMAGES.scalpPrpGoldPen,
     imageAlt: 'Doctor-led scalp regenerative therapy at SK Sage Skin & Hair Clinic',
     treatmentSlug: 'prp-hair-restoration',
     bookingService: 'service:QR 678 Hair Restoration',
@@ -147,7 +202,7 @@ export const HAIR_CLINIC_PROTOCOLS: ClinicProtocolHighlight[] = [
       'Conservative donor mapping, natural hairline drafting, and dedicated sterile surgical recovery guided by senior clinical specialists.',
     duration: 'Consult 45 min',
     sessions: '12-month follow-up',
-    image: V2_MEDIA.clinicalRecoverySuite,
+    image: ASSET_SERVICE_IMAGES.surgicalSuiteB,
     imageAlt: 'Private sterile surgical recovery suite at SK Sage Skin & Hair Clinic',
     bookingService: 'service:Hair Transplant Consultation',
   },

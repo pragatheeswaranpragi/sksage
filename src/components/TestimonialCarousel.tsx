@@ -71,15 +71,17 @@ export default function TestimonialCarousel({
                 className="group w-[300px] sm:w-[360px] shrink-0 rounded-[22px] border border-black/[0.07] bg-white overflow-hidden shadow-[0_2px_14px_rgba(0,0,0,0.03)] hover:border-[#4B5563]/45 transition-all cursor-pointer flex flex-col"
               >
                 {/* Story Photo Header */}
-                <div className="relative aspect-[16/10] bg-[#ECECF0] overflow-hidden">
+                <div className="relative aspect-[4/3] bg-[#F2EDF1] overflow-hidden">
                   <ResilientImage
                     src={item.image}
                     alt={item.imageAlt}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    className={`w-full h-full object-cover ${
+                      item.imagePosition ?? 'object-[50%_35%]'
+                    } service-card-image-tone transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[#191B22]/70 via-transparent to-transparent"
                   />
                   <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white text-xs">
                     <span className="font-medium">{item.treatmentName}</span>

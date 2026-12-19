@@ -1,25 +1,52 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-blush: #F1D4DF;
+  --color-blush-soft: #FCF6F8;
+  --color-blush-tint: #F9ECF1;
+  --color-blush-ink: #7A4F60;
+  --color-surface-white: #FFFFFF;
+  --color-surface-grey: #F6F6F8;
+  --color-surface-grey-alt: #EFEFF2;
+  --color-ink-charcoal: #2F3136;
+  --color-ink-soft: #5D6068;
+  --color-ink-muted: #7F828B;
 }
 
 @layer base {
   html, body {
     font-family: var(--font-sans);
+    background-color: #FAFAFB;
+    color: #2F3136;
     color-scheme: light;
     scroll-behavior: smooth;
     overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+    font-feature-settings: "kern" 1, "liga" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
-    -webkit-tap-highlight-color: rgba(75, 85, 99, 0.14);
+    -webkit-tap-highlight-color: rgba(241, 212, 223, 0.35);
   }
 
   h1, h2, .font-display {
     font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.024em;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.018em;
+  }
+
+  p, li, input, textarea, select, button {
+    font-family: var(--font-sans);
   }
 
   .tabular-nums {
@@ -79,6 +106,200 @@
 .marquee-wrapper:focus-within .animate-marquee,
 .animate-marquee-paused {
   animation-play-state: paused;
+}
+
+/* Cinematic 35mm Film Grain & Optical Atmosphere for Hero Video Banners */
+@keyframes cinematic-grain-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-1.5%, 1%, 0);
+  }
+  50% {
+    transform: translate3d(1%, -1.5%, 0);
+  }
+  75% {
+    transform: translate3d(-1%, -0.5%, 0);
+  }
+}
+
+.cinematic-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+  animation: cinematic-grain-drift 0.9s steps(3) infinite;
+  will-change: transform;
+}
+
+.cinematic-vignette {
+  background: radial-gradient(
+    ellipse 86% 82% at 50% 45%,
+    rgba(47, 49, 54, 0) 44%,
+    rgba(47, 49, 54, 0.24) 80%,
+    rgba(42, 44, 49, 0.48) 100%
+  );
+}
+
+.cinematic-anamorphic-clinic {
+  background:
+    radial-gradient(ellipse 70% 46% at 18% 14%, rgba(241, 212, 223, 0.32) 0%, transparent 68%),
+    radial-gradient(ellipse 58% 48% at 86% 84%, rgba(255, 255, 255, 0.16) 0%, transparent 72%);
+  mix-blend-mode: screen;
+}
+
+.cinematic-anamorphic-studio {
+  background:
+    radial-gradient(ellipse 68% 46% at 82% 16%, rgba(241, 212, 223, 0.28) 0%, transparent 68%),
+    radial-gradient(ellipse 56% 48% at 16% 84%, rgba(218, 220, 226, 0.16) 0%, transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* Service Hero Banner — True Optical Alpha Fade & Muffled Editorial Grids */
+.muffled-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(122, 79, 96, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(122, 79, 96, 0.055) 1px, transparent 1px);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 86% 80% at 50% 48%,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.42) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 86% 80% at 50% 48%,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.42) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.muffled-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(241, 212, 223, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 212, 223, 0.065) 1px, transparent 1px);
+  background-size: 42px 42px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 84% 78% at 50% 50%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.42) 62%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 84% 78% at 50% 50%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.42) 62%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.service-hero-photo-mask,
+.service-hero-portrait-mask {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.26) 0%,
+    rgba(0, 0, 0, 0.42) 34%,
+    rgba(0, 0, 0, 0.24) 68%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.26) 0%,
+    rgba(0, 0, 0, 0.42) 34%,
+    rgba(0, 0, 0, 0.24) 68%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .service-hero-photo-mask {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.025) 7%,
+      rgba(0, 0, 0, 0.09) 14%,
+      rgba(0, 0, 0, 0.21) 22%,
+      rgba(0, 0, 0, 0.38) 31%,
+      rgba(0, 0, 0, 0.57) 40%,
+      rgba(0, 0, 0, 0.75) 49%,
+      rgba(0, 0, 0, 0.89) 58%,
+      rgba(0, 0, 0, 0.97) 67%,
+      rgba(0, 0, 0, 1) 75%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.025) 7%,
+      rgba(0, 0, 0, 0.09) 14%,
+      rgba(0, 0, 0, 0.21) 22%,
+      rgba(0, 0, 0, 0.38) 31%,
+      rgba(0, 0, 0, 0.57) 40%,
+      rgba(0, 0, 0, 0.75) 49%,
+      rgba(0, 0, 0, 0.89) 58%,
+      rgba(0, 0, 0, 0.97) 67%,
+      rgba(0, 0, 0, 1) 75%
+    );
+  }
+
+  .service-hero-portrait-mask {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.06) 6%,
+      rgba(0, 0, 0, 0.22) 13%,
+      rgba(0, 0, 0, 0.48) 21%,
+      rgba(0, 0, 0, 0.76) 29%,
+      rgba(0, 0, 0, 0.94) 37%,
+      rgba(0, 0, 0, 1) 44%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.06) 6%,
+      rgba(0, 0, 0, 0.22) 13%,
+      rgba(0, 0, 0, 0.48) 21%,
+      rgba(0, 0, 0, 0.76) 29%,
+      rgba(0, 0, 0, 0.94) 37%,
+      rgba(0, 0, 0, 1) 44%
+    );
+  }
+}
+
+.service-hero-image-tone {
+  filter: brightness(1.04) contrast(0.94) saturate(0.92);
+}
+
+.service-card-image-tone {
+  filter: brightness(1.02) contrast(0.96) saturate(0.95);
+}
+
+/* Fixed Center Hollow Instagram-Style Gradient Bezel for Reels Gallery */
+.reel-sticky-insta-frame {
+  padding: 4px;
+  border-radius: 30px;
+  background: linear-gradient(
+    135deg,
+    #feda75 0%,
+    #fa7e1e 22%,
+    #d62976 52%,
+    #962fbf 78%,
+    #635bff 100%
+  );
+  -webkit-mask:
+    linear-gradient(#ffffff 0 0) content-box,
+    linear-gradient(#ffffff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#ffffff 0 0) content-box,
+    linear-gradient(#ffffff 0 0);
+  mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-grain {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

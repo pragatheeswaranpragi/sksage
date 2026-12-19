@@ -1,6 +1,6 @@
 {
   "name": "SKSage | Hair Studio & Clinical Skin Clinic",
-  "description": "SK Sage — Where Expertise Meets Elegance (Est. 2009): uniting SK Sage Hair Studio (non-surgical hair replacement, patches, bespoke systems & extensions) and SK Sage Skin & Hair Clinic (doctor-led hair restoration, transplants, skin rejuvenation, peels, advanced aesthetics & lasers) across Chennai and Coimbatore.",
+  "description": "SK Sage — Where Expertise Meets Elegance (Est. 2011): uniting SK Sage Hair Studio (non-surgical hair replacement, patches, bespoke systems & extensions) and SK Sage Skin & Hair Clinic (doctor-led hair restoration, transplants, skin rejuvenation, peels, advanced aesthetics & lasers) across Chennai and Coimbatore.",
   "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

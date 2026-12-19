@@ -1,5 +1,5 @@
 import { IMAGES } from './clinicData';
-import { V2_MEDIA } from './homeV2Data';
+import { ASSET_SERVICE_IMAGES } from './servicesCatalog';
 
 export type ClinicCollectionId =
   | 'clinical-hair-restoration'
@@ -44,7 +44,7 @@ export interface ClinicCollectionPageData {
 export const BRAND_IDENTITY = {
   name: 'SK Sage',
   tagline: 'Where Expertise Meets Elegance.',
-  heritage: 'Since 2009 · Chennai & Coimbatore',
+  heritage: 'Since 2011 · Chennai & Coimbatore',
   ctaPrimary: 'Book Your Consultation',
   ctaSubmit: 'Request My Consultation',
 };
@@ -97,7 +97,7 @@ export const CLINIC_CARE_BY_CONCERN: CareByConcernItem[] = [
       { label: 'Clinical Hair Restoration', path: '/clinical-hair-restoration' },
       { label: 'Hair Transplantation', path: '/hair-transplantation' },
     ],
-    image: V2_MEDIA.trichoscopyScreen,
+    image: ASSET_SERVICE_IMAGES.scalpTrichoscopy,
     imageAlt: 'Live 200x digital trichoscopy scalp assessment at SK Sage Skin & Hair Clinic',
   },
   {
@@ -110,7 +110,7 @@ export const CLINIC_CARE_BY_CONCERN: CareByConcernItem[] = [
       { label: 'Skin Rejuvenation', path: '/skin-rejuvenation' },
       { label: 'Peels & Pigmentation', path: '/peels-pigmentation' },
     ],
-    image: V2_MEDIA.hydrafacialTreatment,
+    image: ASSET_SERVICE_IMAGES.hydrafacialSession,
     imageAlt: 'Clinical HydraFacial MD and barrier clarity therapy at SK Sage Skin & Hair Clinic',
   },
   {
@@ -123,7 +123,7 @@ export const CLINIC_CARE_BY_CONCERN: CareByConcernItem[] = [
       { label: 'Laser & Dermatology', path: '/laser-dermatology' },
       { label: 'Skin Rejuvenation', path: '/skin-rejuvenation' },
     ],
-    image: V2_MEDIA.laserPigmentToning,
+    image: ASSET_SERVICE_IMAGES.mnrfLaserPrecision,
     imageAlt: 'US-FDA medical laser toning procedure with eye protection at SK Sage Skin & Hair Clinic',
   },
   {
@@ -149,9 +149,9 @@ export const CLINIC_COLLECTIONS: Record<ClinicCollectionId, ClinicCollectionPage
     eyebrow: 'SK Sage Skin & Hair Clinic · Trichology',
     title: 'Clinical Hair Restoration',
     lead: 'Doctor-led regenerative follicle therapies and medical scalp rejuvenation designed to slow thinning, calm inflammation, and strengthen natural hair caliber.',
-    heroImage: V2_MEDIA.scalpMnrfTherapy,
+    heroImage: ASSET_SERVICE_IMAGES.scalpPrpGoldPen,
     heroAlt: 'Doctor-supervised scalp microneedling and regenerative hair therapy at SK Sage Skin & Hair Clinic',
-    secondaryImage: V2_MEDIA.trichoscopyScreen,
+    secondaryImage: ASSET_SERVICE_IMAGES.scalpTrichoscopy,
     secondaryAlt: '200x digital trichoscopy follicle mapping screen at SK Sage',
     philosophyHeading: 'Measured Follicle Science Before Every Protocol',
     philosophyBody:
@@ -269,9 +269,9 @@ export const CLINIC_COLLECTIONS: Record<ClinicCollectionId, ClinicCollectionPage
     eyebrow: 'SK Sage Skin & Hair Clinic · Surgical Restoration',
     title: 'Hair Transplantation',
     lead: 'Thoughtful, doctor-led surgical hair restoration anchored in natural hairline architecture, conservative donor preservation, and honest clinical planning.',
-    heroImage: V2_MEDIA.clinicalRecoverySuite,
+    heroImage: ASSET_SERVICE_IMAGES.surgicalSuiteB,
     heroAlt: 'Sterile surgical hair restoration and patient recovery suite at SK Sage Skin & Hair Clinic',
-    secondaryImage: V2_MEDIA.diagnosticStation,
+    secondaryImage: ASSET_SERVICE_IMAGES.surgicalSuiteA,
     secondaryAlt: 'Pre-surgical hairline and donor evaluation bay at SK Sage',
     philosophyHeading: 'Architectural Hairline Planning With Long-Term Integrity',
     philosophyBody:
@@ -379,9 +379,9 @@ export const CLINIC_COLLECTIONS: Record<ClinicCollectionId, ClinicCollectionPage
     eyebrow: 'SK Sage Skin & Hair Clinic · Luminosity & Clarity',
     title: 'Skin Rejuvenation',
     lead: 'Clinical skin rituals designed for refined radiance—spanning the HydraFacial Collection, luxury medifacials, laser toning, acne clear care, and the signature SAGE Celebrity Collection.',
-    heroImage: V2_MEDIA.hydrafacialTreatment,
+    heroImage: ASSET_SERVICE_IMAGES.hydrafacialSession,
     heroAlt: 'Luxury HydraFacial MD and medifacial skin rejuvenation session at SK Sage',
-    secondaryImage: V2_MEDIA.clinicalGlowCare,
+    secondaryImage: ASSET_SERVICE_IMAGES.ledBlueTherapy,
     secondaryAlt: 'Calm barrier hydration and LED phototherapy glow session at SK Sage',
     philosophyHeading: 'Elevated Clinical Facials Without Barrier Compromise',
     philosophyBody:
@@ -491,7 +491,7 @@ export const CLINIC_COLLECTIONS: Record<ClinicCollectionId, ClinicCollectionPage
     lead: 'Our Couture Peel Collection, area-specific brightening peels, and a thoughtful, barrier-first medical approach to stubborn pigmentation and melasma.',
     heroImage: IMAGES.skinClinic,
     heroAlt: 'Dermatologist-guided couture chemical peel and pigment clarity care at SK Sage',
-    secondaryImage: V2_MEDIA.laserPigmentToning,
+    secondaryImage: ASSET_SERVICE_IMAGES.mnrfLaserPrecision,
     secondaryAlt: 'Precision pigmentation laser and peel assessment at SK Sage Skin & Hair Clinic',
     philosophyHeading: 'A Thoughtful, Barrier-First Approach to Pigmentation',
     philosophyBody:
@@ -601,7 +601,7 @@ export const CLINIC_COLLECTIONS: Record<ClinicCollectionId, ClinicCollectionPage
     lead: 'Subtle, physician-administered rejuvenation, facial sculpting, non-surgical lifting, body contouring, and restorative IV wellness infusions.',
     heroImage: IMAGES.clinicalFacial,
     heroAlt: 'Luxury medical aesthetics and facial sculpting suite at SK Sage Skin & Hair Clinic',
-    secondaryImage: V2_MEDIA.clinicalRecoverySuite,
+    secondaryImage: ASSET_SERVICE_IMAGES.surgicalSuiteB,
     secondaryAlt: 'Private medical aesthetic treatment suite at SK Sage',
     philosophyHeading: 'Restrained Refinement—Never Overdone',
     philosophyBody:
@@ -709,7 +709,7 @@ export const CLINIC_COLLECTIONS: Record<ClinicCollectionId, ClinicCollectionPage
     eyebrow: 'SK Sage Skin & Hair Clinic · Medical Devices & Care',
     title: 'Laser & Dermatology',
     lead: 'US-FDA painless laser hair reduction for full body and precision areas alongside senior dermatological consultations and targeted medical procedures.',
-    heroImage: V2_MEDIA.laserPigmentToning,
+    heroImage: ASSET_SERVICE_IMAGES.mnrfLaserPrecision,
     heroAlt: 'US-FDA medical laser treatment room with protective eyewear at SK Sage Skin & Hair Clinic',
     secondaryImage: IMAGES.laserSuite,
     secondaryAlt: 'Clinical laser dermatology suite at SK Sage',

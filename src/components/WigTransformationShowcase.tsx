@@ -119,7 +119,7 @@ export default function WigTransformationShowcase({
                     ? onOpenQuickBooking(activeCase.treatmentSlug)
                     : onNavigate('/contact', activeCase.treatmentSlug)
                 }
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm text-white font-semibold bg-[#1D1D1F] hover:bg-[#323236] rounded-xl shadow-[0_2px_10px_rgba(29,29,31,0.14)] transition-colors cursor-pointer whitespace-nowrap"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 text-sm text-white font-semibold bg-[#36383E] hover:bg-[#494C54] rounded-full shadow-[0_3px_12px_rgba(47,49,54,0.12)] transition-colors cursor-pointer whitespace-nowrap"
               >
                 Book Private Fitting
               </button>
@@ -129,7 +129,7 @@ export default function WigTransformationShowcase({
                   e.preventDefault();
                   onNavigate(`/treatments/${activeCase.treatmentSlug}`);
                 }}
-                className="min-h-[44px] inline-flex items-center justify-center sm:justify-start gap-1.5 text-sm font-medium text-[#1D1D1F] hover:text-[#4B5563] transition-colors whitespace-nowrap"
+                className="min-h-[44px] inline-flex items-center justify-center sm:justify-start gap-1.5 text-sm font-medium text-[#2F3136] hover:text-[#7A4F60] transition-colors whitespace-nowrap"
               >
                 <span>View Protocol</span>
                 <ArrowRight className="w-4 h-4" />

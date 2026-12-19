@@ -74,10 +74,34 @@ function toLatLngLiteral(
   return null;
 }
 
+const DEFAULT_BRANCH_COORDS: Record<string, ResolvedBranchPlace> = {
+  'Anna Nagar': {
+    branchName: 'Anna Nagar',
+    location: { lat: 13.085, lng: 80.2101 },
+    formattedAddress: 'No. 45, 3rd Avenue, Anna Nagar, Chennai, Tamil Nadu 600040',
+  },
+  Kotturpuram: {
+    branchName: 'Kotturpuram',
+    location: { lat: 13.0185, lng: 80.2412 },
+    formattedAddress: 'Kotturpuram, Chennai, Tamil Nadu 600085',
+  },
+  OMR: {
+    branchName: 'OMR',
+    location: { lat: 12.9388, lng: 80.2377 },
+    formattedAddress: 'Old Mahabalipuram Road (OMR), Thoraipakkam, Chennai, Tamil Nadu 600097',
+  },
+  Coimbatore: {
+    branchName: 'Coimbatore',
+    location: { lat: 11.0076, lng: 76.9513 },
+    formattedAddress: 'RS Puram, Coimbatore, Tamil Nadu 641002',
+  },
+};
+
 function ApiBranchPlacesProvider({ children }: { children: ReactNode }) {
   const placesLib = useMapsLibrary('places');
   const loadingStatus = useApiLoadingStatus();
-  const [resolvedByName, setResolvedByName] = useState<Record<string, ResolvedBranchPlace>>({});
+  const [resolvedByName, setResolvedByName] =
+    useState<Record<string, ResolvedBranchPlace>>(DEFAULT_BRANCH_COORDS);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const fetchedOnceRef = useRef(false);
 
@@ -130,7 +154,7 @@ function ApiBranchPlacesProvider({ children }: { children: ReactNode }) {
       );
 
       if (!cancelled) {
-        setResolvedByName(nextMap);
+        setResolvedByName((prev) => ({ ...prev, ...nextMap }));
         setIsLoading(false);
       }
     };
